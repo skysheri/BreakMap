@@ -1,0 +1,23 @@
+name: BreakMap
+description: Analyze possible downstream impact of Python changes across old and new dependency graphs.
+branding:
+  icon: git-branch
+  color: blue
+inputs:
+  base:
+    description: Git baseline commit or ref (fetch history first).
+    required: true
+  fail-risk:
+    description: Fail at or above this heuristic score (0–100).
+    default: '80'
+    required: false
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BREAKMAP_BASE: ${{ inputs.base }}
+        BREAKMAP_RISK: ${{ inputs.fail-risk }}
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        PYTHONNOUSERSITE=1 PYTHONPATH= python -m breakmap "$GITHUB_WORKSPACE" --base "$BREAKMAP_BASE" --fail-risk "$BREAKMAP_RISK"

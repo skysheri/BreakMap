@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "base": null,
+  "changed": [
+    "service.py"
+  ],
+  "nodes": [
+    {
+      "file": "service.py",
+      "distance": 0,
+      "chain": [
+        "service.py"
+      ],
+      "test": false,
+      "state": "current"
+    },
+    {
+      "file": "api.py",
+      "distance": 1,
+      "chain": [
+        "service.py",
+        "api.py"
+      ],
+      "test": false,
+      "state": "current"
+    },
+    {
+      "file": "tests/test_api.py",
+      "distance": 2,
+      "chain": [
+        "service.py",
+        "api.py",
+        "tests/test_api.py"
+      ],
+      "test": true,
+      "state": "current"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api.py",
+      "to": "service.py",
+      "state": "current"
+    },
+    {
+      "from": "tests/test_api.py",
+      "to": "api.py",
+      "state": "current"
+    }
+  ],
+  "tests": [
+    "tests/test_api.py"
+  ],
+  "risk": 18,
+  "signals": {
+    "impacted_files": 8,
+    "depth": 10,
+    "test_gap": 0,
+    "uncertainty": 0
+  },
+  "warnings": [],
+  "skipped": [],
+  "unknown": [],
+  "truncated": false
+}
