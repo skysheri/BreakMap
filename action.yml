@@ -1,4 +1,4 @@
-name: BreakMap
+name: BreakMap Python Impact Review
 description: Analyze possible downstream impact of Python changes across old and new dependency graphs.
 branding:
   icon: git-branch
